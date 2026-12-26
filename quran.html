@@ -221,4 +221,31 @@ async function openSurah(number){
 
    p.textContent=ayah.text+" ۞ ("+ayah.numberInSurah+")";
    verses.appendChild(p);
- 
+   });
+  
+  } catch(error) {
+    verses.innerHTML = '<p class="status">تعذر تحميل الآيات. تحقق من اتصال الإنترنت وحاول مجددًا.</p>';
+  }
+}
+
+async function loadSurahs() {
+  const box = document.getElementById("surahs");
+
+  try {
+    const response = await fetch("https://api.alquran.cloud/v1/surah");
+
+    if (!response.ok) throw new Error("Network error");
+
+    const result = await response.json();
+
+    if (result.code !== 200) throw new Error("API error");
+
+    allSurahs = result.data;
+    displaySurahs(allSurahs);
+
+  } catch(error) {
+    box.innerHTML = '<p class="status">تعذر تحميل فهرس السور. تحقق من الإنترنت وحاول مجددًا.</p>';
+  }
+}
+
+loadSurahs();
