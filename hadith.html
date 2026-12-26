@@ -3,201 +3,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الحديث النبوي الشريف | كتاب المسلم</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<title>الحديث النبوي الشريف - كتاب المسلم</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- background:#f3f6f1;
- color:#18372e;
- font-family:'Amiri',serif;
+* {
+    box-sizing: border-box;
 }
 
-header{
- background:linear-gradient(120deg,#08765d,#079b79);
- color:white;
- text-align:center;
- padding:30px 12px;
+body {
+    margin: 0;
+    background: #f2f5ef;
+    color: #183d32;
+    font-family: Tahoma, Arial, sans-serif;
 }
 
-header h1{font-size:36px;margin:0}
-header p{color:#e5d9a9;font-size:21px}
-
-.home{
- display:block;
- background:#07513f;
- color:white;
- text-align:center;
- padding:15px;
- text-decoration:none;
- font-size:22px;
+header {
+    background: linear-gradient(135deg,#087c60,#009b76);
+    color: white;
+    text-align: center;
+    padding: 35px 12px;
 }
 
-.container{
- max-width:900px;
- margin:30px auto;
- padding:14px;
+header h1 {
+    font-size: 36px;
+    margin: 5px;
 }
 
-.card{
- background:white;
- border-radius:28px;
- padding:22px;
- box-shadow:0 5px 25px #00000008;
+header p {
+    color: #e8dfac;
+    font-size: 20px;
 }
 
-h2{
- text-align:center;
- color:#08785e;
- font-size:34px;
+.home {
+    display: block;
+    background: #00533f;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    padding: 20px;
+    font-size: 23px;
 }
 
-.books{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 35px;
+    min-height: 500px;
 }
 
-.book{
- background:#eff6f1;
- border:1px solid #dce9e1;
- border-radius:15px;
- padding:15px 7px;
- color:#145c48;
- font-family:inherit;
- font-size:21px;
- cursor:pointer;
+h2 {
+    text-align: center;
+    color: #08785c;
+    font-size: 34px;
 }
 
-.book.active{
- background:#08785e;
- color:white;
+.search-box {
+    width: 100%;
+    padding: 22px;
+    border: 2px solid #dce6e0;
+    border-radius: 25px;
+    font-size: 23px;
+    text-align: right;
+    direction: rtl;
+    outline: none;
+    margin: 20px 0;
+    font-family: inherit;
 }
 
-.search{
- width:100%;
- padding:15px;
- margin:22px 0;
- border:1px solid #dce9e1;
- border-radius:15px;
- font-family:inherit;
- font-size:19px;
+.search-box:focus {
+    border-color: #087c60;
 }
 
-.status{
- text-align:center;
- padding:25px;
- color:#08785e;
- font-size:20px;
+button {
+    cursor: pointer;
+    font-family: inherit;
 }
 
-.hadith{
- border:1px solid #e5ece7;
- border-radius:18px;
- padding:20px;
- margin:18px 0;
- background:#fff;
+.search-button {
+    width: 100%;
+    border: none;
+    border-radius: 18px;
+    padding: 18px;
+    color: white;
+    background: #087c60;
+    font-size: 23px;
 }
 
-.hadith-title{
- color:#08785e;
- font-size:21px;
- margin-bottom:12px;
+.search-button:disabled {
+    opacity: .6;
 }
 
-.hadith-text{
- font-size:25px;
- line-height:2.1;
- text-align:justify;
- color:#18372e;
- white-space:pre-wrap;
+.status {
+    text-align: center;
+    color: #08785c;
+    font-size: 20px;
+    padding: 20px 5px;
+    line-height: 1.8;
 }
 
-.meta{
- background:#f1f6f2;
- border-radius:12px;
- padding:12px;
- margin-top:15px;
- line-height:2;
- font-size:17px;
- color:#426052;
+.card {
+    border: 1px solid #dce5df;
+    border-radius: 25px;
+    padding: 25px;
+    margin-top: 25px;
+    background: #fff;
+    box-shadow: 0 5px 15px #00000008;
 }
 
-.grade{
- margin-top:12px;
- padding:10px;
- border-right:4px solid #08785e;
- background:#f7faf7;
- line-height:1.9;
+.card h3 {
+    color: #087c60;
+    font-size: 25px;
+    line-height: 1.7;
 }
 
-.actions{
- display:flex;
- gap:10px;
- margin-top:15px;
- flex-wrap:wrap;
+.hadith-text {
+    font-size: 25px;
+    line-height: 2.2;
+    color: #183d32;
+    text-align: justify;
 }
 
-.actions button{
- border:0;
- background:#08785e;
- color:white;
- padding:10px 17px;
- border-radius:10px;
- font-family:inherit;
- font-size:17px;
- cursor:pointer;
+.info {
+    background: #eef5f0;
+    padding: 18px;
+    border-radius: 18px;
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 2;
 }
 
-.actions a{
- background:#e8f2ec;
- color:#08785e;
- padding:10px 17px;
- border-radius:10px;
- text-decoration:none;
- font-size:17px;
+.info p {
+    margin: 5px 0;
 }
 
-.pagination{
- display:flex;
- justify-content:center;
- gap:15px;
- margin:20px 0;
+.explanation {
+    background: #fff9e9;
+    border-right: 5px solid #b89b4b;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 12px;
+    line-height: 2;
+    font-size: 19px;
 }
 
-.pagination button,.retry{
- border:0;
- background:#08785e;
- color:white;
- padding:12px 20px;
- border-radius:12px;
- font-family:inherit;
- font-size:18px;
- cursor:pointer;
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
 }
 
-button:disabled{
- opacity:.4;
+.actions button {
+    background: #087c60;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 18px;
 }
 
-.attribution{
- text-align:center;
- font-size:15px;
- color:#777;
- margin-top:25px;
- line-height:2;
+.actions button.secondary {
+    background: #eaf3ee;
+    color: #087c60;
 }
 
-@media(max-width:500px){
- .container{padding:10px}
- .card{padding:15px}
- .hadith-text{font-size:23px}
- h2{font-size:30px}
+.source-link {
+    display: inline-block;
+    color: #087c60;
+    margin-top: 15px;
+    font-size: 17px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #58776b;
+    line-height: 2;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 15px;
+        padding: 20px;
+        border-radius: 28px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .hadith-text {
+        font-size: 23px;
+    }
 }
 </style>
 </head>
@@ -205,505 +208,362 @@ button:disabled{
 <body>
 
 <header>
- <h1>☪ كتاب المسلم</h1>
- <p>السنة النبوية نور وهداية</p>
+    <h1>☪ كتاب المسلم</h1>
+    <p>السنة النبوية نور وهداية</p>
 </header>
 
 <a class="home" href="index.html">
- العودة إلى الصفحة الرئيسية
+    العودة إلى الصفحة الرئيسية
 </a>
 
-<div class="container">
-<div class="card">
+<main class="container">
 
-<h2>الحديث النبوي الشريف</h2>
+    <h2>الحديث النبوي الشريف</h2>
 
-<div class="books">
- <button class="book active" data-id="1">
- صحيح البخاري
- </button>
+    <input
+        id="searchInput"
+        class="search-box"
+        type="search"
+        placeholder="ابحث عن حديث أو كلمة..."
+        autocomplete="off"
+    >
 
- <button class="book" data-id="2">
- صحيح مسلم
- </button>
-</div>
+    <button class="search-button" id="searchButton">
+        البحث عن الأحاديث
+    </button>
 
-<input
- id="search"
- class="search"
- type="search"
- placeholder="ابحث عن حديث أو كلمة..."
->
+    <div id="status" class="status">
+        اكتب كلمة أو جزءًا من حديث للبحث في الأحاديث النبوية.
+    </div>
 
-<div id="results" class="status">
- جارٍ تحميل الأحاديث...
-</div>
+    <div id="results"></div>
 
-<div class="pagination">
- <button id="prev" disabled>السابق</button>
- <button id="next" disabled>التالي</button>
-</div>
+</main>
 
-<div class="attribution">
- مصدر البيانات: موسوعة حديث.
- <br>
- تُعرض بيانات التخريج والأحكام بأسماء مصادرها.
- <br>
- <a href="https://hdith.com/developers" target="_blank">
- توثيق مصدر البيانات
- </a>
-</div>
-
-</div>
-</div>
+<footer>
+    مصدر البيانات: موسوعة الأحاديث النبوية - HadeethEnc
+    <br>
+    تُعرض المراجع والأحكام كما وردت في المصدر.
+    <br>
+    كتاب المسلم ©
+</footer>
 
 <script>
-const API="https://hdith.com/api/v1";
+const API = "https://hadeethenc.com/api/v1";
 
-let bookId=1;
-let page=1;
-let mode="book";
-let searchTimer=null;
-let requestNumber=0;
-let currentNext=null;
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
+const statusBox = document.getElementById("status");
+const resultsBox = document.getElementById("results");
 
-const results=document.getElementById("results");
-const searchInput=document.getElementById("search");
-const prev=document.getElementById("prev");
-const next=document.getElementById("next");
+let searchNumber = 0;
 
-async function getJSON(url){
-
- const response=await fetch(url);
-
- if(!response.ok){
-  throw new Error("HTTP "+response.status);
- }
-
- return await response.json();
+function showStatus(message) {
+    statusBox.textContent = message;
 }
 
-function escapeHTML(value){
+function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
 
- return String(value??"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[char]));
+    if (className) {
+        element.className = className;
+    }
+
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+
+    return element;
 }
 
-function showError(){
+async function searchHadith() {
 
- results.className="status";
+    const phrase = searchInput.value.trim();
 
- results.innerHTML=`
-  تعذر الاتصال بمصدر الأحاديث.
-  <br>
-  تحقق من الإنترنت ثم حاول مجددًا.
-  <br><br>
-  <button class="retry" onclick="loadBook()">
-   إعادة المحاولة
-  </button>
- `;
+    if (phrase.length < 3) {
+        showStatus("يرجى كتابة ثلاثة أحرف على الأقل.");
+        resultsBox.replaceChildren();
+        return;
+    }
+
+    const currentSearch = ++searchNumber;
+
+    searchButton.disabled = true;
+    searchButton.textContent = "جارٍ البحث...";
+    resultsBox.replaceChildren();
+
+    showStatus("جارٍ تحميل الأحاديث...");
+
+    try {
+
+        const url =
+            API + "/hadeeths/search/?phrase=" +
+            encodeURIComponent(phrase) +
+            "&language=ar";
+
+        const response = await fetch(url);
+
+        if (currentSearch !== searchNumber) return;
+
+        if (response.status === 204 || response.status === 404) {
+            showStatus("لم نعثر على أحاديث بهذه الكلمة. جرّب كلمة أخرى.");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("تعذر الاتصال بمصدر الأحاديث.");
+        }
+
+        const data = await response.json();
+
+        if (currentSearch !== searchNumber) return;
+
+        if (!Array.isArray(data) || data.length === 0) {
+            showStatus("لا توجد نتائج مطابقة.");
+            return;
+        }
+
+        showStatus("عدد النتائج: " + data.length);
+
+        const limitedResults = data.slice(0, 20);
+
+        for (const item of limitedResults) {
+
+            if (!item.id) continue;
+
+            const card = makeElement("article", "card");
+
+            card.appendChild(
+                makeElement("h3", "", item.title || "حديث نبوي")
+            );
+
+            const text = item.hadith_text || "";
+
+            if (text) {
+                card.appendChild(
+                    makeElement("p", "hadith-text", text)
+                );
+            }
+
+            const detailsButton = makeElement(
+                "button",
+                "",
+                "عرض تفاصيل الحديث"
+            );
+
+            detailsButton.style.cssText =
+                "background:#087c60;color:white;border:0;" +
+                "padding:14px 20px;border-radius:12px;" +
+                "font-size:18px;margin-top:12px;";
+
+            detailsButton.addEventListener("click", () => {
+                loadDetails(item.id, card, detailsButton);
+            });
+
+            card.appendChild(detailsButton);
+            resultsBox.appendChild(card);
+        }
+
+    } catch (error) {
+
+        if (currentSearch === searchNumber) {
+            showStatus(
+                "تعذر تحميل النتائج. تحقق من الإنترنت ثم حاول مجددًا."
+            );
+        }
+
+    } finally {
+
+        if (currentSearch === searchNumber) {
+            searchButton.disabled = false;
+            searchButton.textContent = "البحث عن الأحاديث";
+        }
+    }
 }
 
-function getNarrator(data){
+async function loadDetails(id, card, button) {
 
- const chains=data.chains||[];
+    if (button.disabled) return;
 
- for(const chain of chains){
+    button.disabled = true;
+    button.textContent = "جارٍ تحميل التفاصيل...";
 
-  const narrators=chain.narrators||[];
+    try {
 
-  if(narrators.length){
-   return narrators[0].name;
-  }
- }
+        const url =
+            API + "/hadeeths/one/?id=" +
+            encodeURIComponent(id) +
+            "&language=ar";
 
- return "غير مذكور في بيانات الإسناد";
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("تعذر تحميل تفاصيل الحديث.");
+        }
+
+        const data = await response.json();
+
+        if (!data || !data.hadeeth) {
+            throw new Error("النص الكامل غير متاح في المصدر.");
+        }
+
+        card.replaceChildren();
+
+        card.appendChild(
+            makeElement("h3", "", data.title || "الحديث النبوي")
+        );
+
+        card.appendChild(
+            makeElement("p", "hadith-text", data.hadeeth)
+        );
+
+        const info = makeElement("div", "info");
+
+        if (data.attribution) {
+            info.appendChild(
+                makeElement("p", "", "الرواية: " + data.attribution)
+            );
+        }
+
+        if (data.grade) {
+            info.appendChild(
+                makeElement("p", "", "درجة الحديث: " + data.grade)
+            );
+        }
+
+        if (data.reference) {
+            info.appendChild(
+                makeElement("p", "", "المراجع: " + data.reference)
+            );
+        }
+
+        card.appendChild(info);
+
+        if (data.explanation) {
+
+            const explanation = makeElement("div", "explanation");
+
+            explanation.appendChild(
+                makeElement("strong", "", "شرح الحديث")
+            );
+
+            explanation.appendChild(
+                makeElement("p", "", data.explanation)
+            );
+
+            card.appendChild(explanation);
+        }
+
+        if (Array.isArray(data.hints) && data.hints.length) {
+
+            const hints = makeElement("div", "info");
+
+            hints.appendChild(
+                makeElement("strong", "", "فوائد الحديث")
+            );
+
+            data.hints.forEach(hint => {
+                hints.appendChild(
+                    makeElement("p", "", "• " + hint)
+                );
+            });
+
+            card.appendChild(hints);
+        }
+
+        const actions = makeElement("div", "actions");
+
+        const copyButton = makeElement(
+            "button",
+            "",
+            "نسخ الحديث"
+        );
+
+        copyButton.addEventListener("click", async () => {
+
+            const copyText =
+                data.hadeeth +
+                "\n\nدرجة الحديث: " + (data.grade || "غير مذكورة") +
+                "\nالمصدر: HadeethEnc";
+
+            try {
+                await navigator.clipboard.writeText(copyText);
+                copyButton.textContent = "تم النسخ ✓";
+            } catch {
+                copyButton.textContent = "تعذر النسخ";
+            }
+        });
+
+        actions.appendChild(copyButton);
+
+        const shareButton = makeElement(
+            "button",
+            "secondary",
+            "مشاركة الحديث"
+        );
+
+        shareButton.addEventListener("click", async () => {
+
+            const shareText = data.hadeeth +
+                "\n\nالمصدر: HadeethEnc";
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: data.title || "حديث نبوي",
+                        text: shareText
+                    });
+                } catch {}
+            } else {
+                try {
+                    await navigator.clipboard.writeText(shareText);
+                    shareButton.textContent = "تم نسخ الحديث";
+                } catch {
+                    shareButton.textContent = "تعذرت المشاركة";
+                }
+            }
+        });
+
+        actions.appendChild(shareButton);
+        card.appendChild(actions);
+
+        const link = makeElement(
+            "a",
+            "source-link",
+            "عرض الحديث في المصدر الأصلي"
+        );
+
+        link.href =
+            "https://hadeethenc.com/ar/browse/hadith/" +
+            encodeURIComponent(id);
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        card.appendChild(link);
+
+    } catch (error) {
+
+        button.disabled = false;
+        button.textContent = "إعادة تحميل التفاصيل";
+
+        card.appendChild(
+            makeElement(
+                "p",
+                "status",
+                error.message || "حدث خطأ أثناء تحميل الحديث."
+            )
+        );
+    }
 }
 
-function getGradings(data){
-
- const grades=data.gradings||[];
-
- if(!grades.length){
-  return "لم تُعرض أحكام في بيانات هذا الحديث.";
- }
-
- return grades.map(item=>{
-
-  const scholar=
-   item.scholar?.name ||
-   item.scholar_name ||
-   item.scholar ||
-   "المحدّث";
-
-  const verdict=
-   item.verdict ||
-   item.grade ||
-   item.text ||
-   item.hukm ||
-   "راجع المصدر";
-
-  return `
-   <div class="grade">
-    <b>${escapeHTML(scholar)}</b>
-    <br>
-    ${escapeHTML(verdict)}
-   </div>
-  `;
-
- }).join("");
-}
-
-function createCard(data){
-
- const box=document.createElement("article");
- box.className="hadith";
-
- const title=document.createElement("div");
- title.className="hadith-title";
-
- title.textContent=
-  (data.book?.title||"الحديث النبوي")+
-  " — الحديث رقم "+
-  (data.number||"غير متوفر");
-
- const text=document.createElement("div");
- text.className="hadith-text";
-
- text.textContent=data.text ||
-  "النص غير متوفر في هذه الرواية.";
-
- const narrator=getNarrator(data);
-
- const meta=document.createElement("div");
- meta.className="meta";
-
- meta.innerHTML=`
-  <div><b>الراوي:</b> ${escapeHTML(narrator)}</div>
-  <div><b>المصدر:</b> ${escapeHTML(data.book?.title||"غير محدد")}</div>
-  <div><b>رقم الحديث:</b> ${escapeHTML(data.number||"غير متوفر")}</div>
-  <div><b>الباب:</b> ${escapeHTML(data.chapter?.title||"غير محدد")}</div>
-  <div><b>المجلد:</b> ${escapeHTML(data.volume||"غير متوفر")}</div>
- `;
-
- const grades=document.createElement("div");
- grades.innerHTML=getGradings(data);
-
- const actions=document.createElement("div");
- actions.className="actions";
-
- const copy=document.createElement("button");
- copy.textContent="نسخ الحديث";
-
- copy.onclick=async()=>{
-
-  try{
-   await navigator.clipboard.writeText(data.text||"");
-   copy.textContent="تم النسخ ✓";
-  }catch(e){
-   copy.textContent="تعذر النسخ";
-  }
- };
-
- const share=document.createElement("button");
- share.textContent="مشاركة";
-
- share.onclick=async()=>{
-
-  const content=
-   (data.book?.title||"حديث نبوي")+
-   "\n"+
-   (data.text||"");
-
-  if(navigator.share){
-
-   try{
-    await navigator.share({
-     title:"الحديث النبوي الشريف",
-     text:content
-    });
-   }catch(e){}
-
-  }else{
-
-   try{
-    await navigator.clipboard.writeText(content);
-    share.textContent="تم النسخ";
-   }catch(e){
-    share.textContent="تعذر المشاركة";
-   }
-  }
- };
-
- actions.append(copy,share);
-
- if(data.url){
-
-  const source=document.createElement("a");
-
-  source.href=data.url;
-  source.target="_blank";
-  source.rel="noopener";
-  source.textContent="المصدر والتخريج";
-
-  actions.appendChild(source);
- }
-
- box.append(title,text,meta,grades,actions);
-
- return box;
-}
-
-async function showFullHadith(id){
-
- const data=await getJSON(
-  API+"/hadiths/"+id+"?max_chars=20000"
- );
-
- if(data.data){
-  return data.data;
- }
-
- return data;
-}
-
-async function displaySearchItems(items,myRequest){
-
- results.className="";
- results.innerHTML="";
-
- for(const item of items){
-
-  if(myRequest!==requestNumber) return;
-
-  const box=document.createElement("article");
-  box.className="hadith";
-
-  const title=document.createElement("div");
-  title.className="hadith-title";
-
-  title.textContent=
-   (item.book?.title||"نتيجة البحث")+
-   " — رقم "+(item.number||"غير متوفر");
-
-  const excerpt=document.createElement("div");
-  excerpt.className="hadith-text";
-  excerpt.textContent=item.excerpt||"جارٍ جلب النص الكامل...";
-
-  const button=document.createElement("button");
-  button.className="retry";
-  button.textContent="عرض الحديث كاملًا";
-
-  button.onclick=async()=>{
-
-   button.disabled=true;
-   button.textContent="جارٍ تحميل الحديث...";
-
-   try{
-
-    const full=await showFullHadith(item.id);
-
-    box.innerHTML="";
-    box.appendChild(createCard(full));
-
-   }catch(error){
-
-    button.disabled=false;
-    button.textContent="إعادة المحاولة";
-   }
-  };
-
-  const link=document.createElement("a");
-  link.href=item.url||"#";
-  link.target="_blank";
-  link.rel="noopener";
-  link.textContent="صفحة المصدر الأصلي";
-
-  link.style.display="inline-block";
-  link.style.marginTop="12px";
-  link.style.color="#08785e";
-
-  box.append(title,excerpt,button,link);
-
-  results.appendChild(box);
- }
-}
-
-async function loadBook(){
-
- const myRequest=++requestNumber;
-
- results.className="status";
- results.textContent="جارٍ تحميل الأحاديث...";
-
- prev.disabled=true;
- next.disabled=true;
-
- mode=searchInput.value.trim()?"search":"book";
-
- try{
-
-  if(mode==="search"){
-
-   const url=
-    API+"/hadiths/search?q="+
-    encodeURIComponent(searchInput.value.trim())+
-    "&book_id="+bookId+
-    "&per_page=10&page="+page;
-
-   const response=await getJSON(url);
-
-   if(myRequest!==requestNumber)return;
-
-   const items=response.data||[];
-
-   if(!items.length){
-    results.textContent="لا توجد نتائج مطابقة للبحث.";
-    return;
-   }
-
-   await displaySearchItems(items,myRequest);
-
-   const meta=response.meta||{};
-
-   prev.disabled=page<=1;
-   next.disabled=!meta.next_page;
-
-  }else{
-
-   const url=
-    API+"/books/"+bookId+
-    "/read?max_chars=20000"+
-    (page>1?"&after="+currentNext:"");
-
-   const response=await getJSON(url);
-
-   if(myRequest!==requestNumber)return;
-
-   const data=response.data||{};
-   const entries=data.entries||[];
-
-   results.className="";
-   results.innerHTML="";
-
-   const hadithEntries=entries.filter(entry=>
-    entry.kind==="hadith" || entry.is_hadith===true
-   );
-
-   if(!hadithEntries.length){
-
-    results.className="status";
-    results.textContent=
-     "لم تصل أحاديث في هذه الدفعة. حاول الانتقال إلى الدفعة التالية.";
-   }
-
-   for(const entry of hadithEntries){
-
-    const box=document.createElement("article");
-    box.className="hadith";
-
-    const title=document.createElement("div");
-    title.className="hadith-title";
-
-    title.textContent=
-     "الحديث رقم "+(entry.number||"غير محدد");
-
-    const text=document.createElement("div");
-    text.className="hadith-text";
-    text.textContent=entry.text||"";
-
-    const link=document.createElement("a");
-    link.href=entry.url||"#";
-    link.target="_blank";
-    link.rel="noopener";
-    link.textContent="عرض بيانات الحديث وتخريجه";
-
-    link.style.display="inline-block";
-    link.style.marginTop="15px";
-    link.style.color="#08785e";
-
-    box.append(title,text,link);
-
-    results.appendChild(box);
-   }
-
-   currentNext=data.next?.after||null;
-
-   prev.disabled=page<=1;
-   next.disabled=!data.next;
-
-  }
-
- }catch(error){
-
-  if(myRequest!==requestNumber)return;
-
-  showError();
- }
-}
-
-document.querySelectorAll(".book").forEach(button=>{
-
- button.addEventListener("click",()=>{
-
-  document.querySelectorAll(".book").forEach(b=>
-   b.classList.remove("active")
-  );
-
-  button.classList.add("active");
-
-  bookId=Number(button.dataset.id);
-  page=1;
-  currentNext=null;
-  searchInput.value="";
-
-  loadBook();
- });
+searchButton.addEventListener("click", searchHadith);
+
+searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        searchHadith();
+    }
 });
-
-searchInput.addEventListener("input",()=>{
-
- clearTimeout(searchTimer);
-
- searchTimer=setTimeout(()=>{
-
-  page=1;
-  currentNext=null;
-  loadBook();
-
- },700);
-});
-
-prev.addEventListener("click",()=>{
-
- if(page>1){
-
-  page--;
-  currentNext=null;
-  loadBook();
- }
-});
-
-next.addEventListener("click",()=>{
-
- if(mode==="search"){
-
-  page++;
-  loadBook();
-
- }else if(currentNext){
-
-  page++;
-  loadBook();
- }
-});
-
-loadBook();
 </script>
 
 </body>
