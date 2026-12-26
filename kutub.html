@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كتب الحديث الستة - كتاب المسلم</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f2f6f1;
+    color: #263f35;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+header {
+    background: #087f63;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+    margin: 5px;
+    font-size: 27px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding: 20px 15px;
+}
+
+.intro {
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.book {
+    background: white;
+    border: 1px solid #dce8df;
+    border-radius: 20px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.book h2 {
+    color: #087f63;
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+.book p {
+    color: #66766d;
+}
+
+button {
+    border: none;
+    background: #087f63;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+#reader {
+    display: none;
+    margin-top: 25px;
+}
+
+.reader-title {
+    background: #087f63;
+    color: white;
+    padding: 20px;
+    border-radius: 17px;
+    text-align: center;
+}
+
+.hadith {
+    background: white;
+    border-radius: 20px;
+    padding: 25px 20px;
+    margin: 18px 0;
+    line-height: 2.3;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.hadith-text {
+    font-size: 23px;
+    text-align: justify;
+    line-height: 2.2;
+}
+
+.info {
+    background: #edf5f0;
+    padding: 15px;
+    border-radius: 14px;
+    margin-top: 20px;
+    line-height: 2;
+    font-size: 15px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.actions button {
+    flex: 1;
+    min-width: 120px;
+}
+
+.secondary {
+    background: #e7f1eb;
+    color: #087f63;
+}
+
+.navigation {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.navigation button {
+    flex: 1;
+}
+
+#status {
+    text-align: center;
+    padding: 15px;
+    line-height: 2;
+}
+
+.back {
+    background: #e7f1eb;
+    color: #087f63;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718077;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 كتب الحديث النبوي</h1>
+    <p>السنة النبوية الشريفة بين يديك</p>
+</header>
+
+<main class="container">
+
+<div class="intro">
+    <h2>الكتب الستة</h2>
+    <p>
+        تصفح كتب الحديث النبوي الشريف،
+        واختر الكتاب الذي تريد القراءة منه.
+    </p>
+</div>
+
+<section class="books" id="books">
+
+    <div class="book">
+        <h2>صحيح البخاري</h2>
+        <p>الإمام محمد بن إسماعيل البخاري</p>
+        <button onclick="openBook('bukhari','صحيح البخاري')">
+            تصفح الكتاب
+        </button>
+    </div>
+
+    <div class="book">
+        <h2>صحيح مسلم</h2>
+        <p>الإمام مسلم بن الحجاج</p>
+        <button onclick="openBook('muslim','صحيح مسلم')">
+            تصفح الكتاب
+        </button>
+    </div>
+
+    <div class="book">
+        <h2>سنن أبي داود</h2>
+        <p>الإمام أبو داود السجستاني</p>
+        <button onclick="openBook('abudawud','سنن أبي داود')">
+            تصفح الكتاب
+        </button>
+    </div>
+
+    <div class="book">
+        <h2>جامع الترمذي</h2>
+        <p>الإمام محمد بن عيسى الترمذي</p>
+        <button onclick="openBook('tirmidhi','جامع الترمذي')">
+            تصفح الكتاب
+        </button>
+    </div>
+
+    <div class="book">
+        <h2>سنن النسائي</h2>
+        <p>الإمام أحمد بن شعيب النسائي</p>
+        <button onclick="openBook('nasai','سنن النسائي')">
+            تصفح الكتاب
+        </button>
+    </div>
+
+    <div class="book">
+        <h2>سنن ابن ماجه</h2>
+        <p>الإمام محمد بن يزيد ابن ماجه</p>
+        <button onclick="openBook('ibnmajah','سنن ابن ماجه')">
+            تصفح الكتاب
+        </button>
+    </div>
+
+</section>
+
+<section id="reader">
+
+    <button class="back" onclick="backToBooks()">
+        ← العودة إلى الكتب
+    </button>
+
+    <div class="reader-title">
+        <h2 id="bookTitle"></h2>
+        <p id="hadithNumber"></p>
+    </div>
+
+    <div id="status">جارٍ تحميل الحديث...</div>
+
+    <div id="hadithContainer"></div>
+
+    <div class="navigation">
+        <button class="secondary" onclick="changeHadith(-1)">
+            الحديث السابق
+        </button>
+
+        <button onclick="changeHadith(1)">
+            الحديث التالي
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    كتاب المسلم ©
+</footer>
+
+<script>
+
+const API = "https://jamiulilm.com/api/hadith-api/editions/";
+
+let currentBook = "";
+let currentTitle = "";
+let currentNumber = 1;
+
+const bookNames = {
+    bukhari: "ara-bukhari",
+    muslim: "ara-muslim",
+    abudawud: "ara-abudawud",
+    tirmidhi: "ara-tirmidhi",
+    nasai: "ara-nasai",
+    ibnmajah: "ara-ibnmajah"
+};
+
+function openBook(book, title) {
+
+    currentBook = book;
+    currentTitle = title;
+    currentNumber = 1;
+
+    document.getElementById("books").style.display = "none";
+    document.getElementById("reader").style.display = "block";
+
+    document.getElementById("bookTitle").textContent = title;
+
+    loadHadith();
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function backToBooks() {
+
+    document.getElementById("reader").style.display = "none";
+    document.getElementById("books").style.display = "grid";
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function findArabic(data) {
+
+    if (!data || typeof data !== "object") return "";
+
+    const keys = [
+        "text_ar",
+        "arabic",
+        "text",
+        "matn",
+        "hadith"
+    ];
+
+    for (const key of keys) {
+
+        if (typeof data[key] === "string" &&
+            /[\u0600-\u06FF]/.test(data[key])) {
+
+            return data[key];
+        }
+    }
+
+    for (const value of Object.values(data)) {
+
+        if (typeof value === "object") {
+
+            const result = findArabic(value);
+
+            if (result) return result;
+        }
+    }
+
+    return "";
+}
+
+async function loadHadith() {
+
+    const status = document.getElementById("status");
+    const container = document.getElementById("hadithContainer");
+
+    status.style.display = "block";
+    status.textContent = "جارٍ تحميل الحديث...";
+    container.innerHTML = "";
+
+    document.getElementById("hadithNumber").textContent =
+        "رقم الحديث: " + currentNumber;
+
+    const edition = bookNames[currentBook];
+
+    try {
+
+        const response = await fetch(
+            API + edition + "/" + currentNumber + ".json"
+        );
+
+        if (!response.ok) {
+            throw new Error("تعذر العثور على الحديث");
+        }
+
+        const data = await response.json();
+
+        const hadiths = Array.isArray(data.hadiths)
+            ? data.hadiths
+            : [];
+
+        const record = hadiths[0] || data;
+
+        const arabic = findArabic(data);
+
+        if (!arabic) {
+            throw new Error("لم يتم العثور على نص الحديث في البيانات");
+        }
+
+        let grade = "لم ترد الدرجة في البيانات المستلمة";
+
+        if (record.grades && record.grades.length) {
+
+            grade = record.grades
+                .map(item => (item.name || "") + ": " +
+                             (item.grade || ""))
+                .join("، ");
+        }
+
+        let chapter = "";
+
+        if (data.metadata && data.metadata.section) {
+
+            chapter = Object.values(data.metadata.section).join("، ");
+        }
+
+        status.style.display = "none";
+
+        container.innerHTML = `
+            <article class="hadith">
+
+                <div class="hadith-text" id="hadithText"></div>
+
+                <div class="info">
+                    <p><strong>الكتاب:</strong> ${currentTitle}</p>
+                    <p><strong>رقم الحديث:</strong> ${currentNumber}</p>
+                    <p><strong>الباب:</strong> ${chapter || "غير محدد في البيانات"}</p>
+                    <p><strong>الدرجة المنقولة في المصدر:</strong> ${grade}</p>
+                </div>
+
+                <div class="actions">
+                    <button onclick="copyHadith()">
+                        نسخ الحديث
+                    </button>
+
+                    <button class="secondary" onclick="saveFavorite()">
+                        ☆ حفظ في المفضلة
+                    </button>
+                </div>
+
+            </article>
+        `;
+
+        document.getElementById("hadithText").textContent = arabic;
+
+    } catch (error) {
+
+        status.style.display = "block";
+
+        status.textContent =
+            "تعذر تحميل الحديث حاليًا. تحقق من اتصال الإنترنت وحاول مرة أخرى. " +
+            "التفاصيل: " + error.message;
+    }
+}
+
+function changeHadith(direction) {
+
+    if (currentNumber + direction < 1) return;
+
+    currentNumber += direction;
+
+    loadHadith();
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function copyHadith() {
+
+    const text = document.getElementById("hadithText").textContent;
+
+    navigator.clipboard.writeText(text)
+        .then(() => alert("تم نسخ الحديث"))
+        .catch(() => alert("تعذر النسخ"));
+}
+
+function saveFavorite() {
+
+    const text = document.getElementById("hadithText").textContent;
+
+    const favorites = JSON.parse(
+        localStorage.getItem("hadithFavorites") || "[]"
+    );
+
+    const exists = favorites.some(item =>
+        item.book === currentBook &&
+        item.number === currentNumber
+    );
+
+    if (exists) {
+        alert("هذا الحديث محفوظ مسبقًا");
+        return;
+    }
+
+    favorites.push({
+        book: currentBook,
+        title: currentTitle,
+        number: currentNumber,
+        text: text
+    });
+
+    localStorage.setItem(
+        "hadithFavorites",
+        JSON.stringify(favorites)
+    );
+
+    alert("تم حفظ الحديث في المفضلة على هذا الجهاز");
+}
+
+</script>
+
+</body>
+</html>
