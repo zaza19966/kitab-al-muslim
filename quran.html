@@ -12,150 +12,174 @@
 
 body {
   margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
   background: #f4f7f2;
-  color: #173d32;
+  color: #173e32;
+  font-family: Tahoma, Arial, sans-serif;
 }
 
 header {
-  background: linear-gradient(135deg,#064b3b,#08765b);
+  background: linear-gradient(135deg,#07533f,#087b60);
   color: white;
   text-align: center;
-  padding: 28px 12px;
+  padding: 30px 15px;
 }
 
 header h1 {
-  margin: 5px;
+  margin: 0;
   font-size: 30px;
 }
 
 header p {
-  color: #e6d9a9;
-  font-size: 17px;
+  color: #e5d4a1;
+  margin-bottom: 0;
 }
 
 nav {
-  background: #064b3b;
+  background: #064c3b;
+  padding: 15px;
   text-align: center;
-  padding: 14px;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .container {
   max-width: 900px;
-  margin: 25px auto;
-  padding: 15px;
+  margin: auto;
+  padding: 25px 15px;
 }
 
 h2 {
-  color: #08765b;
+  font-size: 28px;
 }
 
 input {
   width: 100%;
   padding: 17px;
-  border: 1px solid #ccc;
-  border-radius: 13px;
-  font-size: 18px;
-  margin: 15px 0;
-  text-align: right;
+  border: 1px solid #d6ded8;
+  border-radius: 15px;
+  font-size: 19px;
+  margin: 20px 0;
+  outline: none;
+}
+
+input:focus {
+  border-color: #087b60;
 }
 
 .status {
   text-align: center;
-  padding: 15px;
   color: #777;
   font-size: 17px;
+  padding: 15px;
 }
 
 .surahs {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
 }
 
 .surah {
   background: white;
   border: 1px solid #dce5dc;
-  border-radius: 12px;
-  padding: 17px 10px;
+  border-radius: 18px;
+  padding: 22px 10px;
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 2px 6px #0000000d;
-  font-size: 17px;
+  box-shadow: 0 3px 10px #00000008;
+  font-size: 19px;
+  transition: .2s;
 }
 
 .surah:active {
-  background: #e5f2e9;
+  background: #e5f3e9;
 }
 
 .number {
-  color: #b28b35;
+  color: #aa8b43;
   font-weight: bold;
-  margin-left: 5px;
 }
 
 .small {
   display: block;
   color: #888;
-  font-size: 13px;
-  margin-top: 8px;
+  font-size: 14px;
+  margin-top: 10px;
 }
 
 .reader {
   display: none;
   background: white;
   padding: 20px 15px;
-  border-radius: 15px;
+  border-radius: 18px;
   margin-top: 20px;
 }
 
 .reader h2 {
   text-align: center;
-  margin-bottom: 25px;
+  color: #087b60;
+  margin: 25px 0 40px;
 }
 
 .ayah {
   font-family: "Traditional Arabic", "Amiri", serif;
-  font-size: 27px;
+  font-size: 30px;
   line-height: 2.2;
   text-align: justify;
-  padding: 12px 5px;
+  padding: 20px 5px;
   border-bottom: 1px solid #eee;
-  color: #173d32;
+  color: #172d26;
 }
 
 .ayah-number {
-  color: #b28b35;
-  font-size: 17px;
+  color: #aa8b43;
+  font-size: 19px;
   white-space: nowrap;
   margin-right: 5px;
 }
 
 button {
-  background: #08765b;
+  background: #087b60;
   color: white;
   border: none;
-  padding: 13px 22px;
+  padding: 13px 20px;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 17px;
   cursor: pointer;
-  margin: 10px 0;
+  margin: 5px 0;
 }
 
 button:active {
-  background: #064b3b;
+  opacity: .8;
+}
+
+.back {
+  margin-bottom: 15px;
 }
 
 footer {
   text-align: center;
   color: #888;
-  padding: 30px;
+  padding: 30px 10px;
+}
+
+@media(max-width:480px) {
+  .surahs {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .surah {
+    font-size: 17px;
+    padding: 20px 5px;
+  }
+
+  .ayah {
+    font-size: 27px;
+  }
 }
 </style>
 </head>
@@ -175,41 +199,42 @@ footer {
 
 <section id="index">
 
-<h2>📖 القرآن الكريم</h2>
+  <h2>📖 القرآن الكريم</h2>
+  <p>اختر سورة لقراءتها</p>
 
-<p>اختر السورة التي تريد قراءتها</p>
+  <input
+    type="search"
+    id="search"
+    placeholder="ابحث عن اسم السورة أو رقمها..."
+    oninput="filterSurahs()"
+  >
 
-<input
-  id="search"
-  type="search"
-  placeholder="ابحث عن اسم السورة..."
-  oninput="filterSurahs()"
->
+  <div id="status" class="status">
+    جار تحميل فهرس السور...
+  </div>
 
-<div id="status" class="status">
-جارٍ تحميل فهرس السور...
-</div>
-
-<div id="surahs" class="surahs"></div>
+  <div id="surahs" class="surahs"></div>
 
 </section>
 
 <section id="reader" class="reader">
 
-<button onclick="backToIndex()">← العودة إلى الفهرس</button>
+  <button class="back" onclick="backToIndex()">
+    ← العودة إلى فهرس السور
+  </button>
 
-<h2 id="surahTitle"></h2>
+  <h2 id="surahTitle"></h2>
 
-<div id="verses"></div>
-
-<button onclick="backToIndex()">العودة إلى السور</button>
+  <div id="verses">
+    <p class="status">اختر سورة للبدء</p>
+  </div>
 
 </section>
 
 </div>
 
 <footer>
-كتاب المسلم © 2026
+  كتاب المسلم © القرآن الكريم
 </footer>
 
 <script>
@@ -218,13 +243,23 @@ const API = "https://api.alquran.cloud/v1";
 
 let allSurahs = [];
 
+function normalizeArabic(text) {
+  return String(text)
+    .normalize("NFD")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .toLowerCase()
+    .trim();
+}
+
 async function loadSurahs() {
 
   const status = document.getElementById("status");
   const box = document.getElementById("surahs");
 
-  status.textContent = "جارٍ تحميل فهرس السور...";
-  box.innerHTML = "";
+  status.textContent = "جار تحميل فهرس السور...";
 
   try {
 
@@ -248,10 +283,10 @@ async function loadSurahs() {
     status.textContent =
       "تم تحميل " + allSurahs.length + " سورة بنجاح";
 
-  } catch (error) {
+  } catch(error) {
 
     status.textContent =
-      "تعذر تحميل الفهرس. تحقق من اتصال الإنترنت وحاول مجددًا.";
+      "تعذر تحميل الفهرس. تحقق من اتصال الإنترنت.";
 
     const retry = document.createElement("button");
     retry.textContent = "إعادة المحاولة";
@@ -271,30 +306,32 @@ function displaySurahs(list) {
   box.innerHTML = "";
 
   if (list.length === 0) {
-    box.innerHTML =
-      '<p class="status">لم يتم العثور على سورة بهذا الاسم</p>';
+
+    box.textContent = "لم يتم العثور على السورة المطلوبة";
+
     return;
   }
 
-  list.forEach(s => {
+  list.forEach(surah => {
 
     const item = document.createElement("div");
     item.className = "surah";
 
     const number = document.createElement("span");
     number.className = "number";
-    number.textContent = s.number + " - ";
+    number.textContent = surah.number + " - ";
 
-    item.appendChild(number);
-    item.appendChild(document.createTextNode(s.name));
+    const name = document.createTextNode(surah.name);
 
     const small = document.createElement("span");
     small.className = "small";
-    small.textContent = s.numberOfAyahs + " آية";
+    small.textContent = surah.numberOfAyahs + " آية";
 
+    item.appendChild(number);
+    item.appendChild(name);
     item.appendChild(small);
 
-    item.onclick = () => openSurah(s.number);
+    item.onclick = () => openSurah(surah.number);
 
     box.appendChild(item);
   });
@@ -302,16 +339,22 @@ function displaySurahs(list) {
 
 function filterSurahs() {
 
-  const value = document
-    .getElementById("search")
-    .value.trim()
-    .toLowerCase();
-
-  const filtered = allSurahs.filter(s =>
-    s.name.includes(value) ||
-    s.englishName.toLowerCase().includes(value) ||
-    String(s.number) === value
+  const value = normalizeArabic(
+    document.getElementById("search").value
   );
+
+  const filtered = allSurahs.filter(surah => {
+
+    const name = normalizeArabic(surah.name);
+    const english = normalizeArabic(surah.englishName);
+
+    return (
+      name.includes(value) ||
+      english.includes(value) ||
+      String(surah.number) === value
+    );
+
+  });
 
   displaySurahs(filtered);
 }
@@ -323,7 +366,9 @@ async function openSurah(number) {
   const verses = document.getElementById("verses");
   const title = document.getElementById("surahTitle");
 
-  const surah = allSurahs.find(s => s.number === number);
+  const surah = allSurahs.find(
+    s => s.number === number
+  );
 
   if (!surah) return;
 
@@ -333,7 +378,7 @@ async function openSurah(number) {
   title.textContent = surah.name;
 
   verses.innerHTML =
-    '<p class="status">جارٍ تحميل آيات السورة...</p>';
+    '<p class="status">جار تحميل آيات السورة...</p>';
 
   window.scrollTo(0,0);
 
@@ -349,9 +394,11 @@ async function openSurah(number) {
 
     const result = await response.json();
 
-    if (result.code !== 200 ||
-        !result.data ||
-        !Array.isArray(result.data.ayahs)) {
+    if (
+      result.code !== 200 ||
+      !result.data ||
+      !Array.isArray(result.data.ayahs)
+    ) {
       throw new Error("Invalid verses");
     }
 
@@ -366,24 +413,28 @@ async function openSurah(number) {
         document.createTextNode(ayah.text + " ")
       );
 
-      const number = document.createElement("span");
-      number.className = "ayah-number";
-      number.textContent = "﴿" + ayah.numberInSurah + "﴾";
+      const numberSpan = document.createElement("span");
 
-      p.appendChild(number);
+      numberSpan.className = "ayah-number";
+
+      numberSpan.textContent =
+        "﴿" + ayah.numberInSurah + "﴾";
+
+      p.appendChild(numberSpan);
 
       verses.appendChild(p);
+
     });
 
-    localStorage.setItem("lastSurah", number);
-
-  } catch (error) {
+  } catch(error) {
 
     verses.innerHTML =
-      '<p class="status">تعذر تحميل الآيات. تحقق من الإنترنت وحاول مجددًا.</p>';
+      '<p class="status">تعذر تحميل الآيات. تحقق من الإنترنت وحاول مجدداً.</p>';
 
     const retry = document.createElement("button");
+
     retry.textContent = "إعادة المحاولة";
+
     retry.onclick = () => openSurah(number);
 
     verses.appendChild(retry);
@@ -395,6 +446,7 @@ async function openSurah(number) {
 function backToIndex() {
 
   document.getElementById("reader").style.display = "none";
+
   document.getElementById("index").style.display = "block";
 
   window.scrollTo(0,0);
