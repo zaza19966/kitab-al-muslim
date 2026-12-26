@@ -3,174 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>القرآن الكريم | كتاب المسلم</title>
+<title>المصحف الشريف - كتاب المسلم</title>
 
 <style>
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background: #f4f7f1;
-  color: #123f32;
-  font-family: Tahoma, Arial, sans-serif;
+    margin: 0;
+    background: #f3f6f1;
+    color: #18372e;
+    font-family: "Amiri", "Traditional Arabic", serif;
 }
 
 header {
-  background: linear-gradient(135deg,#075b46,#07866b);
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
+    background: linear-gradient(120deg, #08765d, #079b79);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
 }
 
 header h1 {
-  margin: 0;
-  font-size: 30px;
+    margin: 0;
+    font-size: 34px;
 }
 
 header p {
-  color: #e5d6a2;
-  font-size: 17px;
+    color: #e4d9a9;
+    font-size: 20px;
 }
 
-nav {
-  background: #064b3b;
-  padding: 15px;
-  text-align: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 17px;
+.home {
+    display: block;
+    background: #07513f;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 17px;
+    font-size: 22px;
 }
 
 .container {
-  max-width: 850px;
-  margin: auto;
-  padding: 25px 15px;
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 20px;
 }
 
-h2 {
-  font-size: 30px;
-  margin-bottom: 12px;
+.card {
+    background: white;
+    border-radius: 30px;
+    padding: 25px;
+    box-shadow: 0 5px 25px #00000008;
 }
 
-.description {
-  font-size: 19px;
-  margin-bottom: 25px;
-}
-
-input {
-  width: 100%;
-  padding: 18px;
-  font-size: 20px;
-  border: 2px solid #ddd;
-  border-radius: 18px;
-  outline: none;
-  background: white;
-  direction: rtl;
-}
-
-input:focus {
-  border-color: #07866b;
-}
-
-.status {
-  text-align: center;
-  color: #777;
-  font-size: 18px;
-  margin: 25px 0;
-}
-
-.surahs {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-}
-
-.surah {
-  background: white;
-  border: 1px solid #dce5dc;
-  border-radius: 18px;
-  padding: 20px 10px;
-  text-align: center;
-  cursor: pointer;
-  box-shadow: 0 3px 10px #00000008;
-  font-size: 19px;
-  line-height: 1.8;
-}
-
-.surah:active {
-  background: #e5f4eb;
-}
-
-.number {
-  color: #aa914b;
-  font-weight: bold;
-}
-
-.small {
-  display: block;
-  color: #888;
-  font-size: 15px;
-}
-
-.reader {
-  display: none;
-  background: white;
-  padding: 20px 15px;
-  border-radius: 20px;
-  margin-top: 20px;
-}
-
-.reader h2 {
-  text-align: center;
-  color: #08765b;
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
 }
 
 .back {
-  background: #08765b;
-  color: white;
-  border: none;
-  padding: 14px 20px;
-  border-radius: 12px;
-  font-size: 17px;
-  cursor: pointer;
+    background: #08785e;
+    color: white;
+    border-radius: 18px;
+    padding: 13px 20px;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    text-align: center;
+    color: #08785e;
+    font-size: 38px;
+    margin: 15px 0 35px;
+}
+
+#surahList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.surah-button {
+    background: #f0f6f2;
+    color: #145c48;
+    border: 1px solid #dce9e1;
+    border-radius: 14px;
+    padding: 15px 8px;
+    font-size: 19px;
+}
+
+.surah-button:hover {
+    background: #dcefe5;
+}
+
+#reader {
+    display: none;
+}
+
+.bismillah {
+    text-align: center;
+    font-size: 30px;
+    color: #08785e;
+    margin: 25px 0;
+}
+
+.verses {
+    direction: rtl;
+    text-align: justify;
+    text-align-last: right;
+    line-height: 2.5;
+    font-size: 31px;
+    color: #172c25;
+    word-spacing: 2px;
 }
 
 .ayah {
-  font-family: "Traditional Arabic", "Amiri", serif;
-  font-size: 29px;
-  line-height: 2.2;
-  text-align: justify;
-  padding: 18px 5px;
-  border-bottom: 1px solid #eee;
-  color: #172f26;
+    display: inline;
 }
 
 .ayah-number {
-  color: #b29a52;
-  font-size: 19px;
-  white-space: nowrap;
+    display: inline-block;
+    color: #a99556;
+    font-size: 22px;
+    white-space: nowrap;
+    margin: 0 5px;
+    vertical-align: middle;
 }
 
-footer {
-  text-align: center;
-  color: #888;
-  padding: 30px;
+.status {
+    text-align: center;
+    padding: 25px;
+    color: #08785e;
+    font-size: 20px;
 }
 
-@media(max-width:480px) {
-  .surah {
-    font-size: 17px;
-    padding: 15px 7px;
-  }
+.search {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce9e1;
+    border-radius: 15px;
+    font-size: 18px;
+    margin-bottom: 20px;
+    text-align: right;
+}
 
-  .ayah {
-    font-size: 27px;
-  }
+@media (max-width: 600px) {
+    .container {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .card {
+        padding: 20px 15px;
+    }
+
+    .verses {
+        font-size: 27px;
+        line-height: 2.45;
+    }
+
+    h2 {
+        font-size: 33px;
+    }
+
+    #surahList {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 </style>
 </head>
@@ -178,323 +178,135 @@ footer {
 <body>
 
 <header>
-  <h1>☪ كتاب المسلم</h1>
-  <p>القرآن الكريم نور القلوب وشفاء الصدور</p>
+    <h1>☪ كتاب المسلم</h1>
+    <p>القرآن الكريم نور القلوب وشفاء الصدور</p>
 </header>
 
-<nav>
-  <a href="index.html">العودة إلى الصفحة الرئيسية</a>
-</nav>
+<a class="home" href="index.html">العودة إلى الصفحة الرئيسية</a>
 
 <div class="container">
+    <div class="card">
 
-<section id="index">
+        <section id="index">
+            <h2>فهرس سور القرآن الكريم</h2>
 
-  <h2>📖 القرآن الكريم</h2>
+            <input
+                class="search"
+                id="search"
+                type="search"
+                placeholder="ابحث عن اسم السورة..."
+            >
 
-  <p class="description">اختر سورة لقراءتها</p>
+            <div id="surahList" class="status">
+                جارٍ تحميل فهرس السور...
+            </div>
+        </section>
 
-  <input
-    id="search"
-    type="search"
-    placeholder="ابحث عن اسم السورة..."
-    autocomplete="off"
-  >
+        <section id="reader">
+            <button class="back" onclick="showIndex()">
+                ← العودة إلى فهرس السور
+            </button>
 
-  <div id="status" class="status">
-    جار تحميل فهرس السور...
-  </div>
+            <h2 id="surahTitle"></h2>
 
-  <div id="surahs" class="surahs"></div>
+            <div id="bismillah" class="bismillah"></div>
 
-</section>
+            <div id="verses" class="verses">
+                جارٍ تحميل الآيات...
+            </div>
+        </section>
 
-<section id="reader" class="reader">
-
-  <button class="back" onclick="backToIndex()">
-    ← العودة إلى فهرس السور
-  </button>
-
-  <h2 id="surahTitle"></h2>
-
-  <div id="verses"></div>
-
-</section>
-
+    </div>
 </div>
 
-<footer>
-  القرآن الكريم - كتاب المسلم
-</footer>
-
 <script>
-
 const API = "https://api.alquran.cloud/v1";
 
 let allSurahs = [];
 
-const searchInput = document.getElementById("search");
-const statusBox = document.getElementById("status");
-const surahsBox = document.getElementById("surahs");
-
-
-// توحيد كتابة الحروف العربية لتسهيل البحث
-function normalizeArabic(text) {
-
-  return String(text)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
-    .replace(/ـ/g, "")
-    .replace(/[أإآٱ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .replace(/ؤ/g, "و")
-    .replace(/ئ/g, "ي")
-    .replace(/\s+/g, "")
-    .trim();
-
-}
-
-
-// تحميل فهرس السور
 async function loadSurahs() {
+    const list = document.getElementById("surahList");
 
-  statusBox.textContent = "جار تحميل فهرس السور...";
-  surahsBox.innerHTML = "";
+    try {
+        const response = await fetch(API + "/surah");
+        const result = await response.json();
 
-  try {
+        if (result.code !== 200) {
+            throw new Error("تعذر تحميل السور");
+        }
 
-    const response = await fetch(API + "/surah");
+        allSurahs = result.data;
+        displaySurahs(allSurahs);
 
-    if (!response.ok) {
-      throw new Error("Network error");
+    } catch (error) {
+        list.innerHTML = "تعذر تحميل السور. تحقق من اتصال الإنترنت ثم أعد المحاولة.";
     }
-
-    const result = await response.json();
-
-    if (
-      result.code !== 200 ||
-      !Array.isArray(result.data)
-    ) {
-      throw new Error("Invalid data");
-    }
-
-    allSurahs = result.data;
-
-    displaySurahs(allSurahs);
-
-    statusBox.textContent =
-      "تم تحميل " + allSurahs.length + " سورة بنجاح";
-
-  } catch (error) {
-
-    statusBox.textContent =
-      "تعذر تحميل السور. تحقق من الإنترنت ثم أعد المحاولة.";
-
-    const retry = document.createElement("button");
-
-    retry.className = "back";
-    retry.textContent = "إعادة المحاولة";
-    retry.onclick = loadSurahs;
-
-    statusBox.appendChild(document.createElement("br"));
-    statusBox.appendChild(retry);
-
-    console.error(error);
-
-  }
-
 }
 
+function displaySurahs(surahs) {
+    const list = document.getElementById("surahList");
 
-// عرض السور
-function displaySurahs(list) {
+    list.className = "";
 
-  surahsBox.innerHTML = "";
+    list.innerHTML = surahs.map(surah => `
+        <button class="surah-button"
+            onclick="openSurah(${surah.number})">
+            ${surah.number}. ${surah.name}
+        </button>
+    `).join("");
+}
 
-  if (list.length === 0) {
+document.getElementById("search").addEventListener("input", function() {
+    const value = normalize(this.value);
 
-    statusBox.textContent =
-      "لم يتم العثور على سورة بهذا الاسم";
-
-    return;
-  }
-
-  statusBox.textContent =
-    "عدد النتائج: " + list.length;
-
-  list.forEach(surah => {
-
-    const item = document.createElement("div");
-
-    item.className = "surah";
-
-    const number = document.createElement("span");
-
-    number.className = "number";
-
-    number.textContent = surah.number + " - ";
-
-    item.appendChild(number);
-
-    item.appendChild(
-      document.createTextNode(surah.name)
+    const filtered = allSurahs.filter(surah =>
+        normalize(surah.name).includes(value)
     );
 
-    const small = document.createElement("span");
+    displaySurahs(filtered);
+});
 
-    small.className = "small";
-
-    small.textContent =
-      surah.numberOfAyahs + " آية";
-
-    item.appendChild(small);
-
-    item.onclick = () => openSurah(surah.number);
-
-    surahsBox.appendChild(item);
-
-  });
-
+function normalize(text) {
+    return text
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي");
 }
 
-
-// البحث مع تجاهل التشكيل واختلاف الحروف
-function filterSurahs() {
-
-  const value = normalizeArabic(searchInput.value);
-
-  if (!value) {
-
-    displaySurahs(allSurahs);
-
-    return;
-  }
-
-  const filtered = allSurahs.filter(surah => {
-
-    const arabicName = normalizeArabic(surah.name);
-
-    const englishName = normalizeArabic(surah.englishName);
-
-    const number = String(surah.number);
-
-    return (
-      arabicName.includes(value) ||
-      englishName.includes(value) ||
-      number === value
-    );
-
-  });
-
-  displaySurahs(filtered);
-
-}
-
-
-// البحث مباشرة أثناء الكتابة
-searchInput.addEventListener("input", filterSurahs);
-
-
-// فتح السورة
 async function openSurah(number) {
+    document.getElementById("index").style.display = "none";
+    document.getElementById("reader").style.display = "block";
 
-  const surah = allSurahs.find(
-    s => s.number === number
-  );
+    const title = document.getElementById("surahTitle");
+    const verses = document.getElementById("verses");
+    const bismillah = document.getElementById("bismillah");
 
-  if (!surah) return;
+    title.textContent = "جارٍ تحميل السورة...";
+    verses.textContent = "يرجى الانتظار...";
+    bismillah.textContent = "";
 
-  document.getElementById("index").style.display = "none";
+    window.scrollTo(0, 0);
 
-  const reader = document.getElementById("reader");
+    try {
+        const response = await fetch(
+            API + "/surah/" + number + "/quran-uthmani"
+        );
 
-  reader.style.display = "block";
+        const result = await response.json();
 
-  document.getElementById("surahTitle").textContent =
-    surah.name;
+        if (result.code !== 200) {
+            throw new Error("تعذر تحميل السورة");
+        }
 
-  const verses = document.getElementById("verses");
+        const surah = result.data;
 
-  verses.innerHTML =
-    '<p class="status">جار تحميل آيات السورة...</p>';
+        title.textContent = surah.name;
 
-  window.scrollTo(0, 0);
+        if (number !== 1 && number !== 9) {
+            bismillah.textContent = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+        }
 
-  try {
-
-    const response = await fetch(
-      API + "/surah/" + number + "/quran-uthmani"
-    );
-
-    if (!response.ok) {
-      throw new Error("Network error");
-    }
-
-    const result = await response.json();
-
-    if (
-      result.code !== 200 ||
-      !result.data ||
-      !Array.isArray(result.data.ayahs)
-    ) {
-      throw new Error("Invalid verses");
-    }
-
-    verses.innerHTML = "";
-
-    result.data.ayahs.forEach(ayah => {
-
-      const p = document.createElement("p");
-
-      p.className = "ayah";
-
-      p.appendChild(
-        document.createTextNode(ayah.text + " ")
-      );
-
-      const numberSpan = document.createElement("span");
-
-      numberSpan.className = "ayah-number";
-
-      numberSpan.textContent =
-        "﴿" + ayah.numberInSurah + "﴾";
-
-      p.appendChild(numberSpan);
-
-      verses.appendChild(p);
-
-    });
-
-  } catch (error) {
-
-    verses.innerHTML =
-      '<p class="status">تعذر تحميل الآيات. تحقق من الإنترنت وحاول مجدداً.</p>';
-
-    console.error(error);
-
-  }
-
-}
-
-
-// العودة إلى الفهرس
-function backToIndex() {
-
-  document.getElementById("reader").style.display = "none";
-
-  document.getElementById("index").style.display = "block";
-
-  window.scrollTo(0, 0);
-
-}
-
-
-// بدء التشغيل
-loadSurahs();
-
-</script>
-
-</body>
-</html>
+        verses.innerHTML = surah.ayahs.map(ayah => `
+            <span class="ayah">${ayah.text}</span>
+            <span class="ayah
