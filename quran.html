@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القرآن الكريم | كتاب المسلم</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f5f7f1;
+ color:#173d32;
+}
+header{
+ background:linear-gradient(135deg,#064b3b,#08765b);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+}
+header h1{font-size:30px;margin:5px}
+header p{color:#e6d19a}
+nav{
+ background:#064b3b;
+ padding:12px;
+ text-align:center;
+}
+nav a{color:white;text-decoration:none}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.search{
+ width:100%;padding:15px;border:1px solid #ddd;
+ border-radius:12px;font-size:16px;margin-bottom:20px;
+}
+.surahs{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:10px;
+}
+.surah{
+ background:white;border:1px solid #e5e8df;
+ border-radius:12px;padding:16px;text-align:center;
+ cursor:pointer;box-shadow:0 2px 7px #0000000a;
+}
+.surah:hover{background:#e9f4ed}
+.number{color:#b28b35;font-weight:bold}
+.reader{
+ display:none;background:white;padding:22px;
+ border-radius:15px;margin-top:20px;
+ box-shadow:0 3px 12px #0000000d;
+}
+.reader h2{text-align:center;color:#a17b25}
+.ayah{
+ font-family:serif;font-size:25px;line-height:2.2;
+ text-align:justify;padding:12px 0;
+ border-bottom:1px solid #eee;
+}
+.ayah button{
+ border:0;background:#e8f1e9;color:#176044;
+ border-radius:50%;padding:7px;margin:5px;
+}
+.back{
+ background:#0a684e;color:white;border:0;
+ padding:12px 22px;border-radius:9px;
+ cursor:pointer;
+}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>☪ كتاب المسلم</h1>
+<p>القرآن الكريم نور القلوب وشفاء الصدور</p>
+</header>
+
+<nav>
+<a href="index.html">العودة إلى الصفحة الرئيسية</a>
+</nav>
+
+<div class="container">
+
+<h2>📖 القرآن الكريم</h2>
+<p>اختر سورة لقراءتها</p>
+
+<input class="search" id="search"
+placeholder="ابحث عن اسم السورة..."
+oninput="filterSurahs()">
+
+<div id="surahs" class="surahs">
+جارٍ تحميل فهرس السور...
+</div>
+
+<div id="reader" class="reader">
+<button class="back" onclick="showSurahs()">← فهرس السور</button>
+<h2 id="surahTitle"></h2>
+<div id="verses">جارٍ تحميل الآيات...</div>
+</div>
+
+</div>
+
+<footer>
+كتاب المسلم © 2026
+</footer>
+
+<script>
+let allSurahs=[];
+
+async function loadSurahs(){
+ try{
+  const response=await fetch('https://api.alquran.cloud/v1/surah');
+  const data=await response.json();
+  if(data.code!==200) throw new Error();
+  allSurahs=data.data;
+  displaySurahs(allSurahs);
+ }catch(e){
+  document.getElementById('surahs').innerHTML=
+  'تعذر تحميل السور. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.';
+ }
+}
+
+function displaySurahs(list){
+ const box=document.getElementById('surahs');
+ box.innerHTML='';
+ list.forEach(s=>{
+  const div=document.createElement('div');
+  div.className='surah';
+  div.innerHTML=`<div class="number">${s.number}</div>
+  <strong>${s.name}</strong><br>
+  <small>${s.numberOfAyahs} آية</small>`;
+  div.onclick=()=>openSurah(s.number);
+  box.appendChild(div);
+ });
+}
+
+function filterSurahs(){
+ const value=document.getElementById('search').value.trim();
+ displaySurahs(allSurahs.filter(s=>s.name.includes(value)));
+}
+
+async function openSurah(number){
+ document.getElementById('surahs').style.display='none';
+ document.getElementById('search').style.display='none';
+ document.getElementById('reader').style.display='block';
+ document.getElementById('surahTitle').textContent=
+ allSurahs[number-1].name;
+ document.getElementById('verses').textContent='جار
