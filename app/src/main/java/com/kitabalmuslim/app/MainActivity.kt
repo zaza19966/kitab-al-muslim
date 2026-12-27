@@ -13,11 +13,15 @@ import android.widget.*
 
 class MainActivity : Activity() {
 
-    private val green = Color.rgb(12, 75, 57)
-    private val darkGreen = Color.rgb(7, 48, 37)
-    private val gold = Color.rgb(205, 169, 93)
-    private val backgroundColor = Color.rgb(245, 247, 243)
-    private val textColor = Color.rgb(43, 53, 47)
+    private val green = Color.rgb(8, 75, 57)
+    private val darkGreen = Color.rgb(3, 43, 34)
+    private val gold = Color.rgb(211, 178, 105)
+
+    private val backgroundColor = Color.rgb(235, 244, 239)
+    private val textColor = Color.rgb(36, 64, 54)
+
+    private val glassWhite = Color.argb(210, 255, 255, 255)
+    private val glassGreen = Color.argb(35, 255, 255, 255)
 
     private var selectedTab = "الرئيسية"
 
@@ -29,38 +33,38 @@ class MainActivity : Activity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(backgroundColor)
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(
+                    Color.rgb(230, 243, 236),
+                    Color.rgb(244, 245, 235),
+                    Color.rgb(224, 239, 231)
+                )
+            )
         }
 
-        // الشريط العلوي
         root.addView(createHeader())
 
-        // المحتوى القابل للتمرير
         val scroll = ScrollView(this).apply {
             isFillViewport = true
+            clipToPadding = false
+            setVerticalScrollBarEnabled(false)
         }
 
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(15), dp(12), dp(15), dp(20))
+            setPadding(dp(16), dp(17), dp(16), dp(25))
         }
 
-        // عنوان القصص
         content.addView(title("مساحات الخير"))
-
-        // القصص
+        content.addView(space(5))
         content.addView(createStories())
 
-        content.addView(space(20))
+        content.addView(space(22))
 
-        // عنوان المنشورات
-        content.addView(
-            title("آخر المنشورات")
-        )
+        content.addView(title("آخر المنشورات"))
+        content.addView(space(14))
 
-        content.addView(space(12))
-
-        // المنشورات التجريبية
         addPost(
             content,
             "أهل القرآن",
@@ -93,50 +97,60 @@ class MainActivity : Activity() {
         root.addView(
             scroll,
             LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
+                -1,
                 0,
                 1f
             )
         )
 
-        // شريط التنقل السفلي
         root.addView(createBottomBar())
 
         setContentView(root)
     }
 
-    // الشريط العلوي
+    // الشريط العلوي الزجاجي
+
     private fun createHeader(): View {
 
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(18), dp(13), dp(18), dp(13))
-            setBackgroundColor(darkGreen)
             layoutDirection = View.LAYOUT_DIRECTION_RTL
+            setPadding(dp(17), dp(12), dp(17), dp(12))
+
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(
+                    Color.rgb(4, 78, 59),
+                    Color.rgb(2, 48, 39),
+                    Color.rgb(8, 65, 51)
+                )
+            )
         }
 
         val logo = TextView(this).apply {
             text = "📖"
             textSize = 27f
+            gravity = Gravity.CENTER
         }
 
         header.addView(
             logo,
-            LinearLayout.LayoutParams(dp(45), dp(45))
+            LinearLayout.LayoutParams(dp(48), dp(48))
         )
 
         val name = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(8), 0, 0, 0)
         }
 
         name.addView(
-            text("كتاب المسلم", 21, Color.WHITE, true)
+            text("كتاب المسلم", 23, Color.WHITE, true)
         )
 
         name.addView(
-            text("مجتمع يجمعنا على الخير", 11, gold)
+            text("مجتمع يجمعنا على الخير", 12, gold)
         )
 
         header.addView(
@@ -144,7 +158,7 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams(0, -2, 1f)
         )
 
-        val notification = button("♧", 25, gold)
+        val notification = button("♧", 27, gold)
 
         notification.setOnClickListener {
             toast("الإشعارات ستُفعّل لاحقًا")
@@ -155,7 +169,8 @@ class MainActivity : Activity() {
         return header
     }
 
-    // القصص
+    // القصص الزجاجية
+
     private fun createStories(): View {
 
         val horizontal = HorizontalScrollView(this).apply {
@@ -165,27 +180,17 @@ class MainActivity : Activity() {
         val stories = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutDirection = View.LAYOUT_DIRECTION_RTL
-            setPadding(0, dp(10), 0, dp(10))
+            setPadding(0, dp(8), 0, dp(8))
         }
 
         val items = listOf(
-            "أذكار",
-            "قرآن",
-            "حديث",
-            "دعاء",
-            "علم",
-            "سيرة",
-            "فقه"
+            "أذكار", "قرآن", "حديث", "دعاء",
+            "علم", "سيرة", "فقه"
         )
 
         val icons = listOf(
-            "🌙",
-            "📖",
-            "📚",
-            "🤲",
-            "🎓",
-            "🕌",
-            "⭐"
+            "🌙", "📖", "📚", "🤲",
+            "🎓", "🕌", "⭐"
         )
 
         for (i in items.indices) {
@@ -193,26 +198,27 @@ class MainActivity : Activity() {
             val item = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                setPadding(dp(7), dp(5), dp(7), dp(5))
+                setPadding(dp(6), dp(5), dp(6), dp(5))
             }
 
             val circle = TextView(this).apply {
                 text = icons[i]
-                textSize = 29f
+                textSize = 28f
                 gravity = Gravity.CENTER
-                background = rounded(
-                    Color.WHITE,
+                background = glassDrawable(
+                    glassWhite,
                     100,
-                    gold
+                    Color.argb(150, 205, 181, 119)
                 )
+                elevation = dp(5).toFloat()
             }
 
             item.addView(
                 circle,
-                LinearLayout.LayoutParams(dp(65), dp(65))
+                LinearLayout.LayoutParams(dp(68), dp(68))
             )
 
-            item.addView(space(6))
+            item.addView(space(7))
 
             item.addView(
                 text(items[i], 12, textColor, true)
@@ -225,8 +231,8 @@ class MainActivity : Activity() {
             stories.addView(
                 item,
                 LinearLayout.LayoutParams(
-                    dp(83),
-                    LinearLayout.LayoutParams.WRAP_CONTENT
+                    dp(84),
+                    -2
                 )
             )
         }
@@ -236,7 +242,8 @@ class MainActivity : Activity() {
         return horizontal
     }
 
-    // إضافة منشور
+    // إنشاء المنشورات
+
     private fun addPost(
         parent: LinearLayout,
         username: String,
@@ -248,13 +255,20 @@ class MainActivity : Activity() {
 
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(15), dp(15), dp(15), dp(15))
-            background = rounded(Color.WHITE, 22)
-            elevation = dp(3).toFloat()
             layoutDirection = View.LAYOUT_DIRECTION_RTL
+            setPadding(dp(16), dp(16), dp(16), dp(16))
+
+            background = glassDrawable(
+                glassWhite,
+                25,
+                Color.argb(150, 255, 255, 255)
+            )
+
+            elevation = dp(7).toFloat()
         }
 
-        // معلومات صاحب المنشور
+        // معلومات الحساب
+
         val userRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -262,17 +276,19 @@ class MainActivity : Activity() {
 
         val avatar = TextView(this).apply {
             text = icon
-            textSize = 23f
+            textSize = 24f
             gravity = Gravity.CENTER
-            background = rounded(
-                Color.rgb(231, 240, 231),
-                100
+
+            background = glassDrawable(
+                Color.argb(100, 196, 226, 207),
+                100,
+                Color.argb(120, 255, 255, 255)
             )
         }
 
         userRow.addView(
             avatar,
-            LinearLayout.LayoutParams(dp(48), dp(48))
+            LinearLayout.LayoutParams(dp(49), dp(49))
         )
 
         val userInfo = LinearLayout(this).apply {
@@ -281,11 +297,11 @@ class MainActivity : Activity() {
         }
 
         userInfo.addView(
-            text(username, 15, green, true)
+            text(username, 16, green, true)
         )
 
         userInfo.addView(
-            text("محتوى إسلامي", 11, Color.GRAY)
+            text("محتوى إسلامي", 12, Color.GRAY)
         )
 
         userRow.addView(
@@ -295,20 +311,23 @@ class MainActivity : Activity() {
 
         val follow = TextView(this).apply {
             text = "+ متابعة"
-            textSize = 12f
+            textSize = 13f
             setTextColor(green)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
-            setPadding(dp(12), dp(8), dp(12), dp(8))
-            background = rounded(
-                Color.rgb(232, 241, 233),
-                18
+            setPadding(dp(13), dp(9), dp(13), dp(9))
+
+            background = glassDrawable(
+                Color.rgb(226, 240, 230),
+                25,
+                Color.argb(100, 255, 255, 255)
             )
         }
 
         var following = false
 
         follow.setOnClickListener {
+
             following = !following
 
             follow.text = if (following) {
@@ -327,42 +346,50 @@ class MainActivity : Activity() {
 
         card.addView(userRow)
 
-        card.addView(space(15))
+        card.addView(space(18))
 
         // عنوان المنشور
+
         card.addView(
             text(heading, 19, green, true)
         )
 
-        card.addView(space(10))
+        card.addView(space(13))
 
-        // مساحة عرض المنشور
+        // مساحة المنشور الزجاجية
+
         val postBox = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(dp(18), dp(25), dp(18), dp(25))
+            setPadding(dp(18), dp(22), dp(18), dp(22))
+
             background = GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
                 intArrayOf(
-                    Color.rgb(231, 241, 232),
-                    Color.rgb(248, 245, 232)
+                    Color.argb(230, 224, 241, 229),
+                    Color.argb(230, 249, 246, 230),
+                    Color.argb(220, 225, 238, 231)
                 )
             ).apply {
-                cornerRadius = dp(18).toFloat()
+                cornerRadius = dp(21).toFloat()
+                setStroke(
+                    dp(1),
+                    Color.argb(150, 255, 255, 255)
+                )
             }
         }
 
         postBox.addView(
-            text(icon, 48, green)
+            text(icon, 46, green)
         )
 
         postBox.addView(space(12))
 
         postBox.addView(
-            text(heading, 19, green, true)
+            text(heading, 18, green, true)
         )
 
-        postBox.addView(space(8))
+        postBox.addView(space(9))
 
         postBox.addView(
             text(description, 15, textColor)
@@ -370,36 +397,32 @@ class MainActivity : Activity() {
 
         card.addView(
             postBox,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                dp(190)
-            )
-        )
-
-        card.addView(space(10))
-
-        // التصنيف
-        card.addView(
-            text("#$category", 12, green, true)
+            LinearLayout.LayoutParams(-1, dp(195))
         )
 
         card.addView(space(13))
 
+        card.addView(
+            text("#$category", 13, green, true)
+        )
+
+        card.addView(space(14))
+
         val divider = View(this).apply {
-            setBackgroundColor(Color.rgb(235, 235, 235))
+            setBackgroundColor(
+                Color.argb(55, 8, 75, 57)
+            )
         }
 
         card.addView(
             divider,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                dp(1)
-            )
+            LinearLayout.LayoutParams(-1, dp(1))
         )
 
-        card.addView(space(10))
+        card.addView(space(9))
 
         // أزرار التفاعل
+
         val actions = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -407,12 +430,13 @@ class MainActivity : Activity() {
         }
 
         val like = actionButton("♡ إعجاب")
-        val comment = actionButton("💬 تعليق")
+        val comment = actionButton("◉ تعليق")
         val share = actionButton("↗ مشاركة")
 
         var liked = false
 
         like.setOnClickListener {
+
             liked = !liked
 
             like.text = if (liked) {
@@ -422,7 +446,8 @@ class MainActivity : Activity() {
             }
 
             like.setTextColor(
-                if (liked) Color.RED else green
+                if (liked) Color.rgb(194, 69, 82)
+                else green
             )
         }
 
@@ -436,32 +461,33 @@ class MainActivity : Activity() {
 
         actions.addView(
             like,
-            LinearLayout.LayoutParams(0, dp(45), 1f)
+            LinearLayout.LayoutParams(0, dp(46), 1f)
         )
 
         actions.addView(
             comment,
-            LinearLayout.LayoutParams(0, dp(45), 1f)
+            LinearLayout.LayoutParams(0, dp(46), 1f)
         )
 
         actions.addView(
             share,
-            LinearLayout.LayoutParams(0, dp(45), 1f)
+            LinearLayout.LayoutParams(0, dp(46), 1f)
         )
 
         card.addView(actions)
 
         val params = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
+            -1,
+            -2
         )
 
-        params.bottomMargin = dp(18)
+        params.bottomMargin = dp(20)
 
         parent.addView(card, params)
     }
 
-    // نافذة التعليقات
+    // التعليقات
+
     private fun showCommentDialog(username: String) {
 
         val input = EditText(this).apply {
@@ -487,6 +513,7 @@ class MainActivity : Activity() {
     }
 
     // المشاركة
+
     private fun sharePost(
         heading: String,
         description: String
@@ -505,16 +532,30 @@ class MainActivity : Activity() {
         )
     }
 
-    // شريط التنقل
+    // شريط التنقل السفلي
+
     private fun createBottomBar(): View {
 
         val bar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            setPadding(0, dp(8), 0, dp(8))
-            setBackgroundColor(Color.WHITE)
-            elevation = dp(10).toFloat()
             layoutDirection = View.LAYOUT_DIRECTION_RTL
+            setPadding(0, dp(9), 0, dp(9))
+
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(
+                    Color.argb(245, 255, 255, 255),
+                    Color.argb(235, 233, 244, 237)
+                )
+            ).apply {
+                setStroke(
+                    dp(1),
+                    Color.argb(130, 255, 255, 255)
+                )
+            }
+
+            elevation = dp(12).toFloat()
         }
 
         val tabs = listOf(
@@ -573,14 +614,17 @@ class MainActivity : Activity() {
         return bar
     }
 
-    // عناصر مساعدة
+    // عناصر التصميم المساعدة
+
     private fun title(value: String): TextView {
-        return text(value, 20, green, true).apply {
+
+        return text(value, 21, green, true).apply {
             gravity = Gravity.RIGHT
         }
     }
 
     private fun actionButton(value: String): TextView {
+
         return TextView(this).apply {
             text = value
             textSize = 13f
@@ -595,6 +639,7 @@ class MainActivity : Activity() {
         size: Int,
         color: Int
     ): TextView {
+
         return TextView(this).apply {
             text = value
             textSize = size.toFloat()
@@ -609,12 +654,14 @@ class MainActivity : Activity() {
         color: Int,
         bold: Boolean = false
     ): TextView {
+
         return TextView(this).apply {
             text = value
             textSize = size.toFloat()
             setTextColor(color)
             gravity = Gravity.CENTER
             textDirection = View.TEXT_DIRECTION_RTL
+
             typeface = if (bold) {
                 Typeface.DEFAULT_BOLD
             } else {
@@ -624,6 +671,7 @@ class MainActivity : Activity() {
     }
 
     private fun space(height: Int): View {
+
         return View(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 1,
@@ -637,6 +685,7 @@ class MainActivity : Activity() {
         radius: Int,
         stroke: Int = Color.TRANSPARENT
     ): GradientDrawable {
+
         return GradientDrawable().apply {
             setColor(color)
             cornerRadius = dp(radius).toFloat()
@@ -644,7 +693,33 @@ class MainActivity : Activity() {
         }
     }
 
+    // خلفية زجاجية بحواف وإطار شفاف
+
+    private fun glassDrawable(
+        color: Int,
+        radius: Int,
+        stroke: Int
+    ): GradientDrawable {
+
+        return GradientDrawable(
+            GradientDrawable.Orientation.TL_BR,
+            intArrayOf(
+                color,
+                Color.argb(
+                    Color.alpha(color),
+                    255,
+                    255,
+                    255
+                )
+            )
+        ).apply {
+            cornerRadius = dp(radius).toFloat()
+            setStroke(dp(1), stroke)
+        }
+    }
+
     private fun toast(message: String) {
+
         Toast.makeText(
             this,
             message,
@@ -653,6 +728,7 @@ class MainActivity : Activity() {
     }
 
     private fun dp(value: Int): Int {
+
         return (
             value * resources.displayMetrics.density
         ).toInt()
