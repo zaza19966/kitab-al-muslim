@@ -1,18 +1,48 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <path
-        android:fillColor="#0D3429"
-        android:pathData="M0,0 H108 V108 H0 Z" />
+    <!-- خلفية زجاجية خضراء -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp"/>
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#064B3B"
+                android:centerColor="#087A5B"
+                android:endColor="#032F29"/>
+        </shape>
+    </item>
 
-    <path
-        android:fillColor="#CFAA5C"
-        android:pathData="M64,16 A38,38 0,1 0 64,92 A30,30 0,1 1 64,16 Z" />
+    <!-- إطار زجاجي -->
+    <item android:left="3dp" android:top="3dp"
+        android:right="3dp" android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp"/>
+            <solid android:color="#18FFFFFF"/>
+            <stroke
+                android:width="2dp"
+                android:color="#88FFFFFF"/>
+        </shape>
+    </item>
 
-    <path
-        android:fillColor="#CFAA5C"
-        android:pathData="M78,32 L82,43 L94,43 L84,50 L88,62 L78,54 L68,62 L72,50 L62,43 L74,43 Z" />
-</vector>
+    <!-- لمعة زجاجية علوية -->
+    <item android:left="8dp" android:top="7dp"
+        android:right="8dp" android:bottom="42dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="22dp"/>
+            <gradient
+                android:angle="90"
+                android:startColor="#55FFFFFF"
+                android:endColor="#00FFFFFF"/>
+        </shape>
+    </item>
+
+    <!-- رمز الكتاب -->
+    <item
+        android:drawable="@drawable/book_mark"
+        android:gravity="center"
+        android:width="68dp"
+        android:height="68dp"/>
+
+</layer-list>
