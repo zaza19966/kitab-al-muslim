@@ -17,7 +17,7 @@ class MainActivity : Activity() {
     private val green = Color.rgb(20, 75, 57)
     private val darkGreen = Color.rgb(13, 52, 41)
     private val gold = Color.rgb(207, 170, 92)
-    private val background = Color.rgb(247, 246, 239)
+    private val pageBackground = Color.rgb(247, 246, 239)
     private val textColor = Color.rgb(40, 48, 43)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,8 +30,9 @@ class MainActivity : Activity() {
 
         val main = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            layoutDirection = View.LAYOUT_DIRECTION_RTL
             setPadding(dp(18), dp(22), dp(18), dp(30))
-            setBackgroundColor(background)
+            setBackgroundColor(pageBackground)
         }
 
         // رأس التطبيق
@@ -50,8 +51,12 @@ class MainActivity : Activity() {
 
         // الترحيب
         main.addView(space(22))
-        main.addView(label("السلام عليكم ورحمة الله وبركاته", 20, green, true))
-        main.addView(label("ماذا تريد أن تقرأ أو تتعلم اليوم؟", 14, textColor))
+        main.addView(
+            label("السلام عليكم ورحمة الله وبركاته", 20, green, true)
+        )
+        main.addView(
+            label("ماذا تريد أن تقرأ أو تتعلم اليوم؟", 14, textColor)
+        )
         main.addView(space(20))
 
         // عنوان الأقسام
@@ -86,7 +91,9 @@ class MainActivity : Activity() {
         // أسفل الصفحة
         main.addView(space(20))
         main.addView(label("كتاب المسلم", 18, green, true))
-        main.addView(label("نسأل الله أن يجعل هذا العمل نافعًا ومباركًا", 13, textColor))
+        main.addView(
+            label("نسأل الله أن يجعل هذا العمل نافعًا ومباركًا", 13, textColor)
+        )
 
         scroll.addView(main)
         setContentView(scroll)
@@ -100,6 +107,7 @@ class MainActivity : Activity() {
     ) {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
+            layoutDirection = View.LAYOUT_DIRECTION_RTL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(15), dp(17), dp(15), dp(17))
             background = rounded(Color.WHITE, 18)
@@ -167,4 +175,30 @@ class MainActivity : Activity() {
             setTextColor(color)
             gravity = Gravity.CENTER
             typeface = if (bold) {
-                Typeface
+                Typeface.DEFAULT_BOLD
+            } else {
+                Typeface.DEFAULT
+            }
+        }
+    }
+
+    private fun space(height: Int): View {
+        return View(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                1,
+                dp(height)
+            )
+        }
+    }
+
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
+    private fun rounded(color: Int, radius: Int): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = dp(radius).toFloat()
+        }
+    }
+}
