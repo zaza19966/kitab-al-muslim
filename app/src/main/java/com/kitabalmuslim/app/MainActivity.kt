@@ -37,7 +37,7 @@ class MainActivity : Activity() {
 
         // المحتوى القابل للتمرير
         val scroll = ScrollView(this).apply {
-            fillViewport = true
+            isFillViewport = true
         }
 
         val content = LinearLayout(this).apply {
