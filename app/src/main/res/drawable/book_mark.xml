@@ -4,32 +4,86 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- صفحات الكتاب -->
+    <!-- النجمة الذهبية الصغيرة -->
     <path
-        android:fillColor="#FFF1C1"
-        android:pathData="M54,35 C43,27 28,27 18,32 L18,72 C31,67 44,69 54,78 Z"/>
+        android:fillColor="#FFE8A0"
+        android:pathData="
+        M54,13
+        L57.2,20.5
+        L65,21
+        L59,26.2
+        L60.8,34
+        L54,29.8
+        L47.2,34
+        L49,26.2
+        L43,21
+        L50.8,20.5 Z"/>
 
+    <!-- ظل الكتاب -->
     <path
-        android:fillColor="#FFD66B"
-        android:pathData="M54,35 C65,27 80,27 90,32 L90,72 C77,67 64,69 54,78 Z"/>
+        android:fillColor="#5A2916"
+        android:pathData="
+        M54,42
+        C43,34 29,34 19,39
+        L19,77
+        C31,72 44,74 54,82
+        C64,74 77,72 89,77
+        L89,39
+        C79,34 65,34 54,42 Z"/>
 
-    <!-- منتصف الكتاب -->
+    <!-- الصفحة اليسرى -->
     <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2"
-        android:fillColor="#00000000"
-        android:pathData="M54,35 L54,78"/>
+        android:fillColor="#FFF0C5"
+        android:pathData="
+        M54,39
+        C43,32 29,33 19,38
+        L19,73
+        C31,69 44,70 54,79 Z"/>
 
-    <!-- خطوط الصفحات -->
+    <!-- الصفحة اليمنى -->
     <path
-        android:strokeColor="#B68A36"
+        android:fillColor="#F4D58B"
+        android:pathData="
+        M54,39
+        C65,32 79,33 89,38
+        L89,73
+        C77,69 64,70 54,79 Z"/>
+
+    <!-- خط منتصف الكتاب -->
+    <path
+        android:strokeColor="#B58A42"
         android:strokeWidth="1.5"
         android:fillColor="#00000000"
-        android:pathData="M25,42 Q39,38 47,44 M25,51 Q39,47 47,53 M61,44 Q75,38 83,42 M61,53 Q75,47 83,51"/>
+        android:pathData="M54,39 L54,79"/>
 
-    <!-- نجمة ذهبية -->
+    <!-- خطوط الصفحة اليسرى -->
     <path
-        android:fillColor="#FFF2A6"
-        android:pathData="M54,10 L58,20 L69,20 L60,27 L63,38 L54,31 L45,38 L48,27 L39,20 L50,20 Z"/>
+        android:strokeColor="#C19A55"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="
+        M26,46 Q38,43 47,48
+        M26,54 Q38,51 47,56
+        M26,62 Q38,59 47,64"/>
+
+    <!-- خطوط الصفحة اليمنى -->
+    <path
+        android:strokeColor="#B58A42"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="
+        M61,48 Q70,43 82,46
+        M61,56 Q70,51 82,54
+        M61,64 Q70,59 82,62"/>
+
+    <!-- لمعة صغيرة على الكتاب -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M24,40 Q34,36 43,40"/>
 
 </vector>
