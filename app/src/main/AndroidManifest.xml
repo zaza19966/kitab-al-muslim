@@ -7,7 +7,9 @@
         android:allowBackup="true"
         android:label="كتاب المسلم"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher"
+        android:theme="@style/Theme.Material.Light.NoActionBar">
 
         <activity
             android:name=".MainActivity"
