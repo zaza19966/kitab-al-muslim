@@ -3,83 +3,168 @@ package com.kitabal.muslim.app
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
+import android.view.View
 import android.widget.LinearLayout
-import android.widget.TextView
 import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
 
 class MainActivity : Activity() {
+
+    private val green = Color.rgb(20, 75, 57)
+    private val darkGreen = Color.rgb(13, 52, 41)
+    private val gold = Color.rgb(207, 170, 92)
+    private val background = Color.rgb(247, 246, 239)
+    private val textColor = Color.rgb(40, 48, 43)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        window.statusBarColor = darkGreen
+        window.navigationBarColor = darkGreen
+
         val scroll = ScrollView(this)
 
-        val layout = LinearLayout(this).apply {
+        val main = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(30, 40, 30, 40)
-            setBackgroundColor(Color.rgb(248, 246, 238))
-            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(18), dp(22), dp(18), dp(30))
+            setBackgroundColor(background)
         }
 
-        fun addItem(title: String, subtitle: String) {
-            val box = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(25, 25, 25, 25)
-                setBackgroundColor(Color.WHITE)
-            }
-
-            val heading = TextView(this).apply {
-                text = title
-                textSize = 23f
-                setTextColor(Color.rgb(20, 100, 75))
-                gravity = Gravity.CENTER
-            }
-
-            val description = TextView(this).apply {
-                text = subtitle
-                textSize = 16f
-                setTextColor(Color.DKGRAY)
-                gravity = Gravity.CENTER
-            }
-
-            box.addView(heading)
-            box.addView(description)
-
-            val params = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            params.setMargins(0, 10, 0, 10)
-            layout.addView(box, params)
-        }
-
-        val title = TextView(this).apply {
-            text = "📖 كتاب المسلم"
-            textSize = 32f
-            setTextColor(Color.rgb(15, 95, 70))
+        // رأس التطبيق
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
+            setPadding(dp(20), dp(30), dp(20), dp(30))
+            background = rounded(darkGreen, 24)
         }
 
-        layout.addView(title)
+        header.addView(label("☪", 38, gold, true))
+        header.addView(label("كتاب المسلم", 30, Color.WHITE, true))
+        header.addView(label("رفيقك إلى الخير والعلم النافع", 15, gold))
 
-        val welcome = TextView(this).apply {
-            text = "رفيقك في القرآن والسنة"
-            textSize = 18f
-            setTextColor(Color.DKGRAY)
-            gravity = Gravity.CENTER
-        }
+        main.addView(header)
 
-        layout.addView(welcome)
+        // الترحيب
+        main.addView(space(22))
+        main.addView(label("السلام عليكم ورحمة الله وبركاته", 20, green, true))
+        main.addView(label("ماذا تريد أن تقرأ أو تتعلم اليوم؟", 14, textColor))
+        main.addView(space(20))
 
-        addItem("📗 القرآن الكريم", "قراءة القرآن الكريم والسور")
-        addItem("📚 الحديث الشريف", "الأحاديث النبوية الشريفة")
-        addItem("🎧 التلاوات القرآنية", "الاستماع إلى تلاوات القرآن")
-        addItem("📖 التفسير", "تفسير الآيات ومعانيها")
-        addItem("🕌 الدروس الإسلامية", "العلم الشرعي والمواعظ")
-        addItem("🌙 الأذكار", "أذكار الصباح والمساء")
+        // عنوان الأقسام
+        main.addView(label("أقسام كتاب المسلم", 21, green, true))
+        main.addView(space(12))
 
-        scroll.addView(layout)
+        // الأقسام الرئيسية
+        addSection(main, "📖", "القرآن الكريم",
+            "قراءة القرآن الكريم وتصفح السور والآيات")
+
+        addSection(main, "📚", "الحديث النبوي",
+            "ابحث عن الأحاديث النبوية واطلع على شروحها")
+
+        addSection(main, "🎧", "التلاوات القرآنية",
+            "استمع إلى تلاوات القرآن الكريم")
+
+        addSection(main, "📜", "التفسير والتدبر",
+            "تعرف على معاني الآيات وتفسيرها")
+
+        addSection(main, "🕌", "الدروس والمحاضرات",
+            "دروس شرعية وخطب ومواعظ نافعة")
+
+        addSection(main, "🌙", "الأذكار والأدعية",
+            "أذكار الصباح والمساء والأدعية")
+
+        addSection(main, "⭐", "السيرة النبوية",
+            "تعرف على سيرة الرسول ﷺ والصحابة")
+
+        addSection(main, "⚖️", "الفقه والعقيدة",
+            "تعلم أمور دينك وأحكام العبادات")
+
+        // أسفل الصفحة
+        main.addView(space(20))
+        main.addView(label("كتاب المسلم", 18, green, true))
+        main.addView(label("نسأل الله أن يجعل هذا العمل نافعًا ومباركًا", 13, textColor))
+
+        scroll.addView(main)
         setContentView(scroll)
     }
-}
+
+    private fun addSection(
+        parent: LinearLayout,
+        icon: String,
+        title: String,
+        description: String
+    ) {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(15), dp(17), dp(15), dp(17))
+            background = rounded(Color.WHITE, 18)
+            elevation = dp(2).toFloat()
+            isClickable = true
+            isFocusable = true
+        }
+
+        val iconView = TextView(this).apply {
+            text = icon
+            textSize = 29f
+            gravity = Gravity.CENTER
+            setTextColor(green)
+        }
+
+        card.addView(
+            iconView,
+            LinearLayout.LayoutParams(dp(55), dp(60))
+        )
+
+        val details = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(10), 0, 0, 0)
+        }
+
+        details.addView(label(title, 18, green, true))
+        details.addView(space(5))
+        details.addView(label(description, 12, textColor))
+
+        card.addView(
+            details,
+            LinearLayout.LayoutParams(0, -2, 1f)
+        )
+
+        val arrow = label("‹", 28, gold, true)
+        card.addView(arrow)
+
+        card.setOnClickListener {
+            Toast.makeText(
+                this,
+                "قسم $title - سيتم تفعيل محتواه في الخطوات القادمة",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+
+        params.bottomMargin = dp(12)
+        parent.addView(card, params)
+    }
+
+    private fun label(
+        value: String,
+        size: Int,
+        color: Int,
+        bold: Boolean = false
+    ): TextView {
+        return TextView(this).apply {
+            text = value
+            textSize = size.toFloat()
+            setTextColor(color)
+            gravity = Gravity.CENTER
+            typeface = if (bold) {
+                Typeface
